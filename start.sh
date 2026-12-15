@@ -29,6 +29,9 @@ if [[ -z "${LLAMA_BIN}" ]]; then
     exit 1
 fi
 
+LLAMA_DIR="$(dirname "${LLAMA_BIN}")"
+export LD_LIBRARY_PATH="${LLAMA_DIR}:/app:/usr/local/lib:${LD_LIBRARY_PATH:-}"
+
 "${LLAMA_BIN}" \
     -m "${ORPHEUS_GGUF_PATH}" \
     --host 127.0.0.1 \

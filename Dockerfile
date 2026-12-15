@@ -48,5 +48,8 @@ WORKDIR /opt/vast-tts
 COPY tts_server.py worker.py start.sh /opt/vast-tts/
 RUN sed -i 's/\r$//' /opt/vast-tts/start.sh && chmod +x /opt/vast-tts/start.sh
 
+ENV LD_LIBRARY_PATH="/app:/usr/local/lib:${LD_LIBRARY_PATH}"
+RUN (LD_LIBRARY_PATH="/app:/usr/local/lib:${LD_LIBRARY_PATH}" /app/llama-server --version || LD_LIBRARY_PATH="/app:/usr/local/lib:${LD_LIBRARY_PATH}" llama-server --version)
+
 EXPOSE 3000 8000
 CMD ["/bin/bash", "/opt/vast-tts/start.sh"]
